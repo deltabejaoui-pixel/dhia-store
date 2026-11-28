@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chronicles — The History Quiz</title>
+  <!-- Fonts (fall back to system serif when offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <span class="brand">Chronicles</span>
+    <div class="top-actions">
+      <button id="btn-board" class="icon-btn" title="Leaderboard">🏆 Leaderboard</button>
+      <button id="btn-mute" class="icon-btn" title="Sound on/off" aria-pressed="false">🔊</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- WELCOME -->
+    <section id="screen-welcome" class="screen active">
+      <svg class="skyline" viewBox="0 0 800 200" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+          <path d="M20 180 L110 70 L200 180 Z"/><path d="M110 70 L110 180" opacity=".4"/>
+          <path d="M230 180 V90 M250 180 V90 M270 180 V90 M290 180 V90 M220 90 H300 L260 60 Z M215 180 H305"/>
+          <path d="M340 180 V110 a40 40 0 0 1 80 0 V180 M355 180 V115 a25 25 0 0 1 50 0 V180"/>
+          <path d="M460 180 V80 l12 -22 l12 22 V180 M440 180 H505 M472 58 V42 M466 48 H478"/>
+          <circle cx="472" cy="30" r="5"/>
+          <path d="M540 180 V120 H640 V180 M540 120 l15 -18 h70 l15 18 M560 180 V145 a12 12 0 0 1 24 0 V180 M596 180 V145 a12 12 0 0 1 24 0 V180"/>
+          <path d="M680 180 V100 a30 30 0 0 1 60 0 V180 M710 70 V50 M700 55 a10 10 0 0 0 20 0"/>
+          <path d="M0 180 H800"/>
+        </g>
+      </svg>
+      <h1>Chronicles</h1>
+      <p class="tagline">Twenty questions from the Nile to Carthage, from Baghdad to the trenches of Europe. Answer fast to earn bonus points.</p>
+      <ul class="rules">
+        <li><b>20</b> questions</li>
+        <li><b>20 s</b> per question</li>
+        <li><b>Easy · Medium · Hard</b>: 10, 15 or 20 points</li>
+        <li><b>+10</b> speed bonus at most</li>
+      </ul>
+      <div class="cta-row">
+        <button id="btn-start" class="btn primary big">Start the quiz</button>
+        <button id="btn-board2" class="btn ghost big">View leaderboard</button>
+      </div>
+      <p class="hint">Keyboard: press A–D or 1–4 to answer, Enter for next.</p>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="screen-quiz" class="screen">
+      <div class="hud">
+        <div class="hud-item">Question <b id="q-num">1</b>/<b id="q-total">20</b></div>
+        <div class="timer" id="timer"><svg viewBox="0 0 44 44"><circle class="t-bg" cx="22" cy="22" r="19"/><circle class="t-fg" id="t-ring" cx="22" cy="22" r="19"/></svg><span id="t-text">20</span></div>
+        <div class="hud-item right">Score <b id="score">0</b></div>
+      </div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="progress-bar"></div></div>
+
+      <article class="card" id="q-card">
+        <div class="tags"><span id="q-cat" class="tag cat"></span><span id="q-diff" class="tag"></span></div>
+        <div class="emblem" id="q-emblem" aria-hidden="true"></div>
+        <h2 id="q-text"></h2>
+        <div id="answers" class="answers"></div>
+        <div id="feedback" class="feedback hidden" aria-live="polite">
+          <p id="fb-title" class="fb-title"></p>
+          <p id="fb-text"></p>
+          <button id="btn-next" class="btn primary">Next question</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="screen-results" class="screen">
+      <h2>Your verdict</h2>
+      <div class="result-top">
+        <div class="ring"><b id="r-pct">0%</b><span id="r-correct">0/20 correct</span></div>
+        <div>
+          <p class="rating" id="r-rating"></p>
+          <p id="r-msg" class="tagline left"></p>
+          <p class="final-score">Final score: <b id="r-score">0</b> points</p>
+        </div>
+      </div>
+      <form id="save-form" class="save-form">
+        <label for="player-name">Add your name to the leaderboard</label>
+        <div class="save-row">
+          <input id="player-name" maxlength="16" placeholder="Your name" autocomplete="off" required>
+          <button class="btn primary" type="submit">Save score</button>
+        </div>
+        <p id="save-msg" class="hint"></p>
+      </form>
+      <div class="cta-row">
+        <button id="btn-restart" class="btn primary">Play again</button>
+        <button id="btn-board3" class="btn ghost">Leaderboard</button>
+      </div>
+      <h3>Review your answers</h3>
+      <div id="review" class="review"></div>
+    </section>
+  </main>
+
+  <!-- LEADERBOARD MODAL -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h2 id="modal-title">Leaderboard</h2>
+      <ol id="board-list" class="board"></ol>
+      <div class="cta-row">
+        <button id="btn-clear" class="btn ghost">Clear scores</button>
+        <button id="btn-close" class="btn primary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
